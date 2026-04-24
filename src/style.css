@@ -1,0 +1,400 @@
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+
+/* ─── Light theme ─── */
+:root[data-theme="light"] {
+  --bg-app:          #f0f0f0;
+  --bg-toolbar:      #f0f0f0;
+  --bg-editor:       #ffffff;
+  --text:            #000000;
+  --text-muted:      #707070;
+  --border:          #c0c0c0;
+  --sep:             #a8a8a8;
+  --btn-hover:       #dcdcdc;
+  --btn-active-bg:   #c8daf4;
+  --btn-active-bdr:  #6a9fd8;
+  --scrollbar:       #c0c0c0;
+  /* checkboxes — light mode: classic white */
+  --cb-bg:           #ffffff;
+  --cb-border:       #8c8c8c;
+  --cb-border-chk:   #3a3a3a;
+  --cb-mark:         #1e1e1e;
+  --cb-hover:        #f0f0f0;
+  --link:            #0057b8;
+}
+
+/* ─── Dark theme ─── */
+:root[data-theme="dark"] {
+  --bg-app:          #1e1e1e;
+  --bg-toolbar:      #2d2d2d;
+  --bg-editor:       #1e1e1e;
+  --text:            #d4d4d4;
+  --text-muted:      #888888;
+  --border:          #444444;
+  --sep:             #555555;
+  --btn-hover:       #3c3c3c;
+  --btn-active-bg:   #1e3a5f;
+  --btn-active-bdr:  #4a7ab5;
+  --scrollbar:       #555555;
+  /* checkboxes — dark mode: elevated surface, bright mark */
+  --cb-bg:           #2c2c2c;
+  --cb-border:       #5a5a5a;
+  --cb-border-chk:   #a0a0a0;
+  --cb-mark:         #e8e8e8;
+  --cb-hover:        #373737;
+  --link:            #6ab0f5;
+}
+
+/* ─── App layout ─── */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-app);
+}
+
+/* ─── Toolbar ─── */
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 6px;
+  background: var(--bg-toolbar);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 80ms, border-color 80ms;
+}
+.toolbar-btn:hover  { background: var(--btn-hover); border-color: var(--border); }
+.toolbar-btn:active { filter: brightness(0.9); }
+.toolbar-btn.active {
+  background: var(--btn-active-bg);
+  border-color: var(--btn-active-bdr);
+}
+
+.toolbar-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--sep);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* ─── Editor area ─── */
+#editor-wrap {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg-editor);
+  position: relative;
+}
+#editor-wrap::-webkit-scrollbar       { width: 12px; }
+#editor-wrap::-webkit-scrollbar-track { background: var(--bg-editor); }
+#editor-wrap::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 6px;
+  border: 3px solid var(--bg-editor);
+}
+
+/* ─── Tiptap ProseMirror ─── */
+.ProseMirror {
+  min-height: calc(100vh - 34px);
+  padding: 14px 18px;
+  outline: none;
+  color: var(--text);
+  font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  caret-color: var(--text);
+}
+
+/* Placeholder */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: 'Start typing…';
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+/* Paragraphs */
+.ProseMirror p { margin: 0 0 4px; }
+
+/* Bullet lists */
+.ProseMirror ul { padding-left: 28px; margin: 2px 0; }
+.ProseMirror li { margin: 1px 0; }
+.ProseMirror li > p { margin: 0; }
+
+/* Ordered lists */
+.ProseMirror ol { padding-left: 28px; margin: 2px 0; }
+.ProseMirror ol li { margin: 1px 0; }
+.ProseMirror ol li > p { margin: 0; }
+
+/* Task lists */
+.ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 4px;
+}
+.ProseMirror ul[data-type="taskList"] > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ProseMirror ul[data-type="taskList"] > li > label {
+  flex-shrink: 0;
+  margin-top: 3px;
+  line-height: 1;
+}
+
+/* Custom checkbox — hide native, draw our own */
+.ProseMirror ul[data-type="taskList"] > li > label > input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--cb-border);
+  border-radius: 3px;
+  background: var(--cb-bg);
+  cursor: pointer;
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  transition: background 100ms, border-color 100ms, box-shadow 100ms;
+}
+.ProseMirror ul[data-type="taskList"] > li > label > input[type="checkbox"]:hover {
+  background: var(--cb-hover);
+  border-color: var(--cb-border-chk);
+}
+.ProseMirror ul[data-type="taskList"] > li > label > input[type="checkbox"]:checked {
+  background: var(--cb-bg);
+  border-color: var(--cb-border-chk);
+}
+/* Checkmark */
+.ProseMirror ul[data-type="taskList"] > li > label > input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid var(--cb-mark);
+  border-top: none;
+  border-left: none;
+  transform: rotate(42deg);
+}
+.ProseMirror ul[data-type="taskList"] > li[data-checked="true"] > div {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Inline formatting */
+.ProseMirror strong { font-weight: 700; }
+.ProseMirror em     { font-style: italic; }
+
+/* ─── Drag handle (floating, positioned by JS) ─── */
+.drag-handle {
+  position: absolute;
+  width: 16px;
+  height: 18px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  color: var(--text-muted);
+  font-size: 14px;
+  border-radius: 3px;
+  user-select: none;
+  line-height: 1;
+  z-index: 10;
+}
+.drag-handle:hover  { background: var(--btn-hover); color: var(--text); }
+.drag-handle:active { cursor: grabbing; }
+
+/* Ghost (follows cursor during drag) */
+.drag-ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  background: var(--bg-editor);
+  border: 1px solid var(--link);
+  border-radius: 4px;
+  padding: 3px 10px;
+  color: var(--text);
+  font-family: 'Consolas', 'Cascadia Code', 'Courier New', monospace;
+  font-size: var(--editor-font-size, 14px);
+  line-height: 1.65;
+  opacity: 0.88;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 480px;
+}
+
+/* Drop position indicator */
+.drag-drop-line {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  height: 2px;
+  background: var(--link);
+  border-radius: 2px;
+  transform: translateY(-1px);
+}
+
+/* Links */
+.ProseMirror a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: text;
+}
+.ProseMirror a:hover { opacity: 0.8; }
+
+/* Font size (controlled via CSS variable) */
+.ProseMirror { font-size: var(--editor-font-size, 14px); }
+
+/* ─── Toolbar select (font size) ─── */
+.toolbar-select {
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-toolbar);
+  color: var(--text);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+.toolbar-select:hover { border-color: var(--sep); }
+
+/* ─── Tab bar ─── */
+#tab-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 4px 6px 0;
+  background: var(--bg-toolbar);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#tab-bar::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  max-width: 160px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 80ms, color 80ms;
+}
+.tab-btn:hover { background: var(--btn-hover); color: var(--text); }
+.tab-btn.active {
+  background: var(--bg-editor);
+  border-color: var(--border);
+  color: var(--text);
+  position: relative;
+  bottom: -1px;
+}
+
+.tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+  pointer-events: none;
+}
+
+.tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.tab-close:hover { background: var(--btn-hover); color: var(--text); }
+
+.tab-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+.tab-add:hover { background: var(--btn-hover); color: var(--text); }
+
+/* ─── Floating link modal ─── */
+#link-modal {
+  position: fixed;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: var(--bg-toolbar);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  width: min(420px, 90vw);
+}
+#link-url {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-editor);
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Consolas', 'Cascadia Code', monospace;
+  outline: none;
+}
+#link-url:focus { border-color: var(--link); }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FounderNote</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+
+      <div id="toolbar">
+        <button id="btn-new"    class="toolbar-btn" title="New Tab (Ctrl+T)">New</button>
+        <button id="btn-open"   class="toolbar-btn" title="Open File (Ctrl+O)">Open</button>
+        <button id="btn-save"   class="toolbar-btn" title="Save to File (Ctrl+S)">Save</button>
+        <span class="toolbar-sep"></span>
+        <button id="btn-bold"   class="toolbar-btn fmt-btn" title="Bold (Ctrl+B)"><b>B</b></button>
+        <button id="btn-italic" class="toolbar-btn fmt-btn" title="Italic (Ctrl+I)"><i>I</i></button>
+        <button id="btn-link"   class="toolbar-btn fmt-btn" title="Link (Ctrl+K)">&#128279;</button>
+        <span class="toolbar-sep"></span>
+        <button id="btn-bullet"   class="toolbar-btn fmt-btn" title="Bullet list">&#9776;</button>
+        <button id="btn-ordered" class="toolbar-btn fmt-btn" title="Numbered list">1.</button>
+        <button id="btn-task"    class="toolbar-btn fmt-btn" title="Checkbox list">&#9745;</button>
+        <span class="toolbar-sep"></span>
+        <button id="btn-indent" class="toolbar-btn" title="Indent (Tab)">&#8594;</button>
+        <button id="btn-dedent" class="toolbar-btn" title="Dedent (Shift+Tab)">&#8592;</button>
+        <span class="toolbar-sep"></span>
+        <select id="font-size" class="toolbar-select" title="Font size">
+          <option value="11">11</option>
+          <option value="12">12</option>
+          <option value="13">13</option>
+          <option value="14" selected>14</option>
+          <option value="15">15</option>
+          <option value="16">16</option>
+          <option value="18">18</option>
+          <option value="20">20</option>
+          <option value="24">24</option>
+        </select>
+        <span class="toolbar-sep"></span>
+        <button id="btn-theme"  class="toolbar-btn" title="Toggle dark mode">&#9790;</button>
+      </div>
+
+      <div id="tab-bar">
+        <!-- rendered by JS -->
+      </div>
+
+      <div id="editor-wrap">
+        <div id="editor"></div>
+      </div>
+
+      <!-- Floating link modal -->
+      <div id="link-modal" hidden>
+        <input id="link-url" type="text" spellcheck="false" autocomplete="off"
+               placeholder="https://example.com  or  C:\folder\path" />
+      </div>
+
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
